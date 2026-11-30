@@ -375,7 +375,8 @@
       width: 100%;
       aspect-ratio: 1/1;
       background: var(--card-bg);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5), 0 0 28px rgba(59, 130, 246, 0.12);
       overflow: hidden;
     }
 
@@ -383,6 +384,13 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      filter: saturate(1.2) contrast(1.04);
+      transition: transform 0.5s ease, filter 0.4s ease;
+    }
+
+    .intro-image-frame:hover img {
+      transform: scale(1.03);
+      filter: saturate(1.3) contrast(1.06);
     }
 
     .intro-sub-cols {
@@ -415,7 +423,8 @@
       width: 100%;
       aspect-ratio: 16/10;
       background: var(--card-bg);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
       overflow: hidden;
     }
 
@@ -423,6 +432,13 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      filter: saturate(1.22) contrast(1.04);
+      transition: transform 0.5s ease, filter 0.4s ease;
+    }
+
+    .triplet-frame:hover img {
+      transform: scale(1.04);
+      filter: saturate(1.32) contrast(1.06);
     }
 
     .about-triplet-info {
@@ -491,7 +507,8 @@
     .dual-images .img-col {
       aspect-ratio: 9/16;
       background: var(--card-bg);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
       overflow: hidden;
     }
 
@@ -499,6 +516,13 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      filter: saturate(1.25) contrast(1.05);
+      transition: transform 0.5s ease, filter 0.4s ease;
+    }
+
+    .dual-images .img-col:hover img {
+      transform: scale(1.04);
+      filter: saturate(1.35) contrast(1.08);
     }
 
     /* ========================================================
@@ -983,7 +1007,8 @@
     .contact-art-col {
       aspect-ratio: 4/5;
       background: var(--card-bg);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5), 0 0 28px rgba(59, 130, 246, 0.12);
       overflow: hidden;
     }
 
@@ -991,6 +1016,12 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      filter: saturate(1.22) contrast(1.04);
+      transition: transform 0.5s ease;
+    }
+
+    .contact-art-col:hover img {
+      transform: scale(1.03);
     }
 
     .contact-info-list {
@@ -1057,7 +1088,8 @@
       width: 100%;
       aspect-ratio: 16/10;
       background: var(--card-bg);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
       overflow: hidden;
     }
 
@@ -1065,6 +1097,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      filter: saturate(1.22) contrast(1.04);
     }
 
     /* Responsive adjustments */
@@ -1263,9 +1296,9 @@
           </div>
         </div>
 
-        <!-- Right: Monochrome Architecture Visual (Page 2 Style) -->
+        <!-- Right: Colorful Developer Workspace Visual -->
         <div class="intro-image-frame">
-          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=80" alt="Architectural perspective corridor" decoding="async" fetchpriority="high">
+          <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80" alt="Colorful software engineering laptop setup" decoding="async" fetchpriority="high">
         </div>
 
       </div>
@@ -1280,13 +1313,13 @@
       <!-- Triplet Gallery Header (Page 3 Style) -->
       <div class="gallery-triplet">
         <div class="triplet-frame">
-          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Abstract structure" loading="lazy" decoding="async">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="Connected blue globe network" loading="lazy" decoding="async">
         </div>
         <div class="triplet-frame">
-          <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80" alt="Perspective jump" loading="lazy" decoding="async">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" alt="Colorful syntax highlighted code" loading="lazy" decoding="async">
         </div>
         <div class="triplet-frame">
-          <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=800&q=80" alt="Modern facade" loading="lazy" decoding="async">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Hardware technology circuit" loading="lazy" decoding="async">
         </div>
       </div>
 
@@ -1564,9 +1597,9 @@
     <div class="container">
       <div class="contact-split">
         
-        <!-- Left: Architectural Graphic (Canva Page 9 Style) -->
+        <!-- Left: Colorful Modern Tech Visual -->
         <div class="contact-art-col">
-          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80" alt="Modern towering building" loading="lazy" decoding="async">
+          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80" alt="Vibrant blue digital network" loading="lazy" decoding="async">
         </div>
 
         <!-- Right: Contact Details -->
