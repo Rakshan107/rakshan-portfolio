@@ -1055,6 +1055,120 @@
       color: var(--accent-light);
     }
 
+    /* Quick Message Card */
+    .quick-message-card {
+      background: var(--bg-alt);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 32px rgba(59, 130, 246, 0.08);
+    }
+
+    .qm-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+
+    .qm-header svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent-light);
+      flex-shrink: 0;
+    }
+
+    .qm-group {
+      margin-bottom: 18px;
+    }
+
+    .qm-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .qm-input,
+    .qm-textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-family: var(--font-main);
+      font-size: 0.92rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .qm-input::placeholder,
+    .qm-textarea::placeholder {
+      color: var(--faint);
+    }
+
+    .qm-input:focus,
+    .qm-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+    }
+
+    .qm-textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .qm-submit-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      color: #ffffff;
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .qm-submit-btn:hover {
+      background: linear-gradient(135deg, var(--accent-light), var(--accent));
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(59, 130, 246, 0.42);
+    }
+
+    .qm-submit-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .qm-helper {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--faint);
+      line-height: 1.5;
+    }
+
+    .qm-helper span {
+      color: var(--accent-light);
+    }
+
     /* Modal for certificate */
     #cert-modal {
       display: none;
@@ -1597,18 +1711,13 @@
     <div class="container">
       <div class="contact-split">
         
-        <!-- Left: Colorful Modern Tech Visual -->
-        <div class="contact-art-col">
-          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80" alt="Vibrant blue digital network" loading="lazy" decoding="async">
-        </div>
-
-        <!-- Right: Contact Details -->
+        <!-- Left: Contact Details -->
         <div>
           <h2 class="big-heading">My Contact</h2>
           <div class="sub-line"></div>
           <p style="color:var(--muted); font-size:1.02rem; line-height:1.8;">
             I am always open to exploring software engineering internships, collaborative development projects, 
-            and technical dialogue. Reach out through any of the channels below.
+            and technical dialogue. Reach out through any of the channels below or send a quick message.
           </p>
 
           <div class="contact-info-list">
@@ -1646,7 +1755,47 @@
             </a>
 
           </div>
+        </div>
 
+        <!-- Right: Quick Message Card -->
+        <div class="quick-message-card">
+          <div class="qm-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>Quick Message</span>
+          </div>
+
+          <form id="quick-message-form" onsubmit="sendQuickMessage(event)">
+            <div class="qm-group">
+              <label for="qm-name" class="qm-label">Your Name</label>
+              <input type="text" id="qm-name" class="qm-input" placeholder="Recruiter, Engineer, or Collaborator" required />
+            </div>
+
+            <div class="qm-group">
+              <label for="qm-subject" class="qm-label">Subject</label>
+              <input type="text" id="qm-subject" class="qm-input" placeholder="Software Role, Internship, or Project Inquiry" required />
+            </div>
+
+            <div class="qm-group">
+              <label for="qm-message" class="qm-label">Message</label>
+              <textarea id="qm-message" class="qm-textarea" placeholder="Share a brief note about your project or opportunity..." required></textarea>
+            </div>
+
+            <button type="submit" class="qm-submit-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z"></path>
+                <path d="M22 2 11 13"></path>
+              </svg>
+              <span>Open in Email Client</span>
+            </button>
+
+            <p class="qm-helper">
+              Opens your default email client pre-addressed to<br />
+              <span>mangirakshan@gmail.com</span>
+            </p>
+          </form>
         </div>
 
       </div>
@@ -1902,6 +2051,16 @@
 
     function closeCertModal() {
       document.getElementById('cert-modal').style.display = 'none';
+    }
+
+    function sendQuickMessage(event) {
+      event.preventDefault();
+      const name = document.getElementById('qm-name').value.trim();
+      const subject = document.getElementById('qm-subject').value.trim();
+      const message = document.getElementById('qm-message').value.trim();
+      const body = `Hi Rakshan,\n\n${message}\n\nBest regards,\n${name}`;
+      const mailtoUrl = `mailto:mangirakshan@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailtoUrl;
     }
 
     document.addEventListener('keydown', e => {
