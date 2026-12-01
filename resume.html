@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mangi Rakshan — Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --sidebar-bg: #111827;
+      --sidebar-accent: #3b82f6;
+      --sidebar-text: #e2e8f0;
+      --sidebar-muted: #94a3b8;
+      --main-bg: #ffffff;
+      --main-text: #1e293b;
+      --main-muted: #475569;
+      --heading: #0f172a;
+      --accent: #2563eb;
+      --border: #e2e8f0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0b0d12;
+      color: var(--main-text);
+      line-height: 1.55;
+      padding: 28px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top action bar (hidden in print) */
+    .action-bar {
+      max-width: 900px;
+      margin: 0 auto 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid #232938;
+      background: #171b24;
+      color: #f1f5f9;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-action:hover {
+      border-color: #3b82f6;
+      background: #1e2430;
+      transform: translateY(-1px);
+    }
+
+    .btn-action.primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-action.primary:hover {
+      background: #3b82f6;
+    }
+
+    /* Resume Sheet */
+    .resume-sheet {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--main-bg);
+      display: grid;
+      grid-template-columns: 34% 66%;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      min-height: 1080px;
+      overflow: hidden;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      background: var(--sidebar-bg);
+      color: var(--sidebar-text);
+      padding: 36px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      border-right: 3px solid var(--sidebar-accent);
+    }
+
+    .side-section h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #60a5fa;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.83rem;
+    }
+
+    .contact-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      word-break: break-word;
+    }
+
+    .contact-list a {
+      color: var(--sidebar-text);
+      text-decoration: none;
+    }
+
+    .contact-list a:hover {
+      color: #60a5fa;
+      text-decoration: underline;
+    }
+
+    .edu-block {
+      margin-bottom: 14px;
+    }
+
+    .edu-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-degree {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .edu-school {
+      font-size: 0.82rem;
+      color: var(--sidebar-muted);
+      margin-top: 2px;
+    }
+
+    .edu-meta {
+      font-size: 0.8rem;
+      color: #60a5fa;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .side-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.83rem;
+      color: var(--sidebar-text);
+    }
+
+    .side-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .side-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #60a5fa;
+      font-weight: 700;
+    }
+
+    .side-list strong {
+      color: #ffffff;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 38px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .resume-header {
+      border-bottom: 2.5px solid var(--accent);
+      padding-bottom: 14px;
+    }
+
+    .resume-header h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--heading);
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .resume-subtitle {
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 6px;
+    }
+
+    .main-section h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--heading);
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+
+    .main-section p {
+      font-size: 0.87rem;
+      color: var(--main-muted);
+      line-height: 1.6;
+    }
+
+    .entry {
+      margin-bottom: 13px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .entry-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--heading);
+    }
+
+    .entry-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .entry-tech {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: #334155;
+      margin: 2px 0 4px;
+    }
+
+    .entry-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 4px;
+    }
+
+    .entry-bullets li {
+      font-size: 0.83rem;
+      color: var(--main-muted);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .entry-bullets li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .declaration-footer {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--heading);
+    }
+
+    @media (max-width: 760px) {
+      .resume-sheet {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        border-right: none;
+        border-bottom: 3px solid var(--sidebar-accent);
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .action-bar {
+        display: none;
+      }
+      .resume-sheet {
+        box-shadow: none;
+        max-width: 100%;
+        min-height: 297mm;
+        grid-template-columns: 33% 67%;
+      }
+      .sidebar {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="action-bar">
+    <a href="index.html" class="btn-action">← Back to Portfolio</a>
+    <button type="button" class="btn-action primary" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  </div>
+
+  <main class="resume-sheet">
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <aside class="sidebar">
+      <div class="side-section">
+        <h2>Contact Information</h2>
+        <ul class="contact-list">
+          <li><span>📞</span><a href="tel:+918328573866">+91 8328573866</a></li>
+          <li><span>✉</span><a href="mailto:mangirakshan@gmail.com">mangirakshan@gmail.com</a></li>
+          <li><span>📍</span><span>Kandukur, Andhra Pradesh, India</span></li>
+          <li><span>💼</span><a href="https://www.linkedin.com/in/mangi-rakshan-bba4373a7" target="_blank" rel="noopener noreferrer">linkedin.com/in/mangi-rakshan-bba4373a7</a></li>
+          <li><span>🌐</span><a href="https://rakshanportfolio.publicvm.com" target="_blank" rel="noopener noreferrer">rakshanportfolio.publicvm.com</a></li>
+        </ul>
+      </div>
+
+      <div class="side-section">
+        <h2>Education</h2>
+        <div class="edu-block">
+          <div class="edu-degree">Diploma in Computer Engineering (CME)</div>
+          <div class="edu-school">Andhra Polytechnic, Kakinada</div>
+          <div class="edu-meta">Expected Graduation: 2027</div>
+        </div>
+        <div class="edu-block">
+          <div class="edu-degree">Secondary School Certificate (SSC)</div>
+          <div class="edu-school">KRZPHS, Lingasamudram, AP</div>
+          <div class="edu-meta">Score: 88%</div>
+        </div>
+      </div>
+
+      <div class="side-section">
+        <h2>Technical Skills</h2>
+        <ul class="side-list">
+          <li><strong>Languages:</strong> C, Python, Java, HTML &amp; CSS</li>
+          <li><strong>Database:</strong> SQL / MySQL, PostgreSQL</li>
+          <li><strong>Version Control:</strong> Git &amp; GitHub</li>
+          <li><strong>AI Tools:</strong> Claude AI, Lovable, Prompt Engineering</li>
+        </ul>
+      </div>
+
+      <div class="side-section">
+        <h2>Soft Skills</h2>
+        <ul class="side-list">
+          <li>Communication</li>
+          <li>Problem-solving</li>
+          <li>Quick learning</li>
+          <li>Self-motivation</li>
+          <li>Teamwork</li>
+        </ul>
+      </div>
+
+      <div class="side-section">
+        <h2>Areas of Interest</h2>
+        <ul class="side-list">
+          <li>Software Engineering</li>
+          <li>Artificial Intelligence</li>
+          <li>Application Development</li>
+          <li>Financial Market Analysis</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- ==================== RIGHT MAIN CONTENT ==================== -->
+    <section class="main-content">
+      <header class="resume-header">
+        <h1>Mangi Rakshan</h1>
+        <div class="resume-subtitle">Computer Engineering Student | Aspiring Software Engineer</div>
+      </header>
+
+      <div class="main-section">
+        <h2>About Me</h2>
+        <p>
+          Motivated Computer Engineering student at Andhra Polytechnic, Kakinada (CME branch, 2027) with a strong
+          interest in software engineering, database systems, and artificial intelligence. Experienced in building
+          full-stack civic-tech web applications with Python, SQL, and modern AI-assisted development workflows.
+          Eager to apply technical fundamentals, strengthen problem-solving skills, and contribute to impactful
+          software projects.
+        </p>
+      </div>
+
+      <div class="main-section">
+        <h2>Projects</h2>
+
+        <div class="entry">
+          <div class="entry-title-row">
+            <span class="entry-title">Mana Ooru — Village Service Booking Platform</span>
+            <span class="entry-tag">Live: mana-ooru-kappa.vercel.app</span>
+          </div>
+          <div class="entry-tech">Technologies: PostgreSQL, Supabase RLS, Edge Functions, Vite</div>
+          <ul class="entry-bullets">
+            <li>Built a bilingual (Telugu &amp; English) civic-tech web portal for citizens and farmers in Kakinada, Andhra Pradesh.</li>
+            <li>Implemented department grievance routing, private service provider booking, and agricultural scheme distribution.</li>
+            <li>Secured multi-role access across Citizens, Farmers, Providers, Officials, and Admins using Supabase Row-Level Security across 25 database tables.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-title-row">
+            <span class="entry-title">SLMS — Smart Learning &amp; Library Management</span>
+            <span class="entry-tag">Academic System</span>
+          </div>
+          <div class="entry-tech">Technologies: Python, MySQL, HTML, CSS</div>
+          <ul class="entry-bullets">
+            <li>Designed a structured management platform to streamline student records, library resource lending, and academic tracking.</li>
+            <li>Built normalized relational SQL schemas for fast lookups paired with modular Python business logic.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-title-row">
+            <span class="entry-title">Core DSA &amp; Automation Toolkit</span>
+            <span class="entry-tag">Systems &amp; CLI</span>
+          </div>
+          <div class="entry-tech">Technologies: C, Python, Algorithms, Git</div>
+          <ul class="entry-bullets">
+            <li>Implemented core data structures, sorting/search algorithms, and lightweight Python automation utilities.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="main-section">
+        <h2>Certifications &amp; Achievements</h2>
+        <div class="entry">
+          <div class="entry-title-row">
+            <span class="entry-title">IBM SkillsBuild — Mastering the Art of Prompting</span>
+            <span class="entry-tag">22 Sep 2026</span>
+          </div>
+          <p>Completed certified training in AI prompt design and context optimization (Course ID: ALM-COURSE_4058858).</p>
+        </div>
+        <div class="entry">
+          <div class="entry-title-row">
+            <span class="entry-title">Programming &amp; Software Development Foundation</span>
+          </div>
+          <p>Developed strong foundational knowledge of C, Python, Java, SQL, debugging, algorithms, and structured application development.</p>
+        </div>
+      </div>
+
+      <div class="main-section">
+        <h2>Career Profile</h2>
+        <p>Fresher | Seeking internship and entry-level opportunities to learn, contribute, and grow in software engineering and AI.</p>
+      </div>
+
+      <div class="main-section">
+        <h2>Declaration</h2>
+        <p>I hereby declare that the information provided above is true and correct to the best of my knowledge.</p>
+        <div class="declaration-footer">
+          <span>Place: Kandukur</span>
+          <span>Signature: Mangi Rakshan</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
